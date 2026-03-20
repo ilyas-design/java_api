@@ -1,0 +1,79 @@
+{
+  "info": {
+    "name": "API Bibliothèque - TP1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET tous les livres",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/livres"
+      }
+    },
+    {
+      "name": "2. GET livre par ID",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/livres/1"
+      }
+    },
+    {
+      "name": "3. GET 404 (livre inexistant)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/livres/999"
+      }
+    },
+    {
+      "name": "4. Recherche par auteur",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/livres?auteur=Albert Camus"
+      }
+    },
+    {
+      "name": "5. POST créer un livre",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titre\": \"Germinal\",\n  \"auteur\": \"Émile Zola\",\n  \"annee\": 1885,\n  \"isbn\": \"978-2-07-036002-4\"\n}"
+        },
+        "url": "http://localhost:8080/api/livres"
+      }
+    },
+    {
+      "name": "6. PUT modifier un livre",
+      "request": {
+        "method": "PUT",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titre\": \"Le Petit Prince (édition révisée)\",\n  \"auteur\": \"Antoine de Saint-Exupéry\",\n  \"anneePublication\": 1943,\n  \"isbn\": \"978-2-07-061275-8\"\n}"
+        },
+        "url": "http://localhost:8080/api/livres/1"
+      }
+    },
+    {
+      "name": "7. DELETE supprimer un livre",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/api/livres/3"
+      }
+    },
+    {
+      "name": "8. POST validation (titre manquant - 400)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"auteur\": \"Émile Zola\",\n  \"annee\": 1885\n}"
+        },
+        "url": "http://localhost:8080/api/livres"
+      }
+    }
+  ]
+}
